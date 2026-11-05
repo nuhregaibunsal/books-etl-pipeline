@@ -7,16 +7,11 @@ running inside a **Docker** container.
 
 ## Architecture
 
-```
-books.toscrape.com  ──(requests + BeautifulSoup)──►  Raw records
-                                                          │
-                                                     (pandas)
-                                                          ▼
-                                                   Clean DataFrame
-                                                          │
-                                             (SQLAlchemy + psycopg2)
-                                                          ▼
-                                        PostgreSQL (Docker) — upsert
+```mermaid
+flowchart TD
+    W["books.toscrape.com"] -->|requests + BeautifulSoup| E["Extract<br/>raw records"]
+    E -->|pandas| T["Transform<br/>clean DataFrame"]
+    T -->|SQLAlchemy + psycopg2| L[("PostgreSQL (Docker)<br/>idempotent upsert")]
 ```
 
 | Stage | Module | Responsibility |
