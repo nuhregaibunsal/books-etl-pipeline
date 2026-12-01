@@ -1,5 +1,7 @@
 # Web Scraping & ETL Pipeline
 
+[![CI](https://github.com/nuhregaibunsal/books-etl-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/nuhregaibunsal/books-etl-pipeline/actions/workflows/ci.yml)
+
 A standalone, end-to-end **ETL (Extract, Transform, Load)** pipeline built natively in Python.
 It scrapes book data from [books.toscrape.com](https://books.toscrape.com), cleans and
 normalizes it with **pandas**, and loads it idempotently into a **PostgreSQL** database
@@ -63,6 +65,17 @@ Example output:
 2026-07-10 09:00:02 | INFO    | main         | ====================================================
 ```
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests cover the transform step with fixed in-memory records: price and stock parsing,
+type casting, dropping null rows, de-duplication by URL and the timestamp stamp. No database
+or network is needed.
+
 ## Idempotency
 
 `product_url` carries a `UNIQUE` constraint. Loading uses PostgreSQL's
@@ -108,6 +121,10 @@ recreation, and makes it trivial to pin a specific engine version for the projec
 ├── main.py
 ├── docker-compose.yml
 ├── requirements.txt
+├── requirements-dev.txt
+├── pytest.ini
+├── tests/
+│   └── test_transform.py
 ├── .env.example
 ├── sql/
 │   └── schema.sql
